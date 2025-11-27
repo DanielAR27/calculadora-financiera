@@ -35,12 +35,34 @@ services:
       - mongodb
     networks:
       - calculadora_network
-      
+
+  sonarqube:
+      image: sonarqube:community
+      container_name: calculadora_sonarqube
+      restart: always
+      ports:
+        # Puerto para acceder a la GUI (host:container)
+        - "${SONARQUBE_PORT}:9000"
+      environment:
+        # Necesario para que corra sin configuraciones complejas de sistema operativo
+        - SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true
+      volumes:
+        # Persistencia de datos (para no perder usuarios y análisis)
+        - sonarqube_data:/opt/sonarqube/data
+        - sonarqube_extensions:/opt/sonarqube/extensions
+        - sonarqube_logs:/opt/sonarqube/logs
+      networks:
+        - calculadora_network 
 # Definición de volúmenes
 volumes:
   calculadora_mongo_data:
     driver: local
-
+  sonarqube_data:
+    driver: local
+  sonarqube_extensions:
+    driver: local
+  sonarqube_logs:
+    driver: local
 # Definición de redes
 networks:
   calculadora_network:

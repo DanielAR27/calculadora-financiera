@@ -33,3 +33,6 @@ const PORT = process.env.NODE_PORT;
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
+
+// Exportar para pruebas
+module.exports = app;
