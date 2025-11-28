@@ -67,6 +67,14 @@ describe('Pruebas de Integración de Autenticación', () => {
     // 2. INICIO DE SESIÓN (LOGIN)
     describe('POST /api/auth/login', () => {
         
+        beforeEach(async () => {
+            // Limpiamos por si acaso ya existía (para evitar error de duplicado)
+            await User.deleteMany({ email: testUser.email });
+            
+            // Creamos el usuario manualmente usando el Modelo
+            await User.create(testUser);
+        });    
+
         it('debería iniciar sesión con credenciales correctas y devolver token', async () => {
             const res = await request(app)
                 .post('/api/auth/login')
