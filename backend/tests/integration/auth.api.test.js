@@ -72,7 +72,7 @@ describe('Pruebas de Integración de Autenticación', () => {
             await User.deleteMany({ email: testUser.email });
             
             // Creamos el usuario manualmente usando el Modelo
-            await User.create(testUser);
+            await User.create({...testUser});
         });    
 
         it('debería iniciar sesión con credenciales correctas y devolver token', async () => {

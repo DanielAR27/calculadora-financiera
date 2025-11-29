@@ -30,9 +30,13 @@ app.use('/api', mainRouter);
 // 7. Iniciar el servidor
 const PORT = process.env.NODE_PORT;
 
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
-});
+// Solo iniciar el servidor si NO está en modo de pruebas (o si se ejecuta directamente)
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => {
+        console.log(`Servidor corriendo en el puerto ${PORT}`);
+    });
+}
 
 // Exportar para pruebas
 module.exports = app;

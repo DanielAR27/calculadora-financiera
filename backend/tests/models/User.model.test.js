@@ -88,14 +88,19 @@ describe('Pruebas del Modelo User', () => {
         });
 
         it('no debería re-hashear la contraseña si no se ha modificado (fix coverage)', async () => {
+            // Crear el usuario inicial
             const user = new User({ email: 'nochange@test.com', password: 'password123' });
             await user.save();
             const firstHash = user.password;
 
-            // Modificamos solo el email
-            user.email = 'changed@test.com';
-            await user.save();
+            // Buscar el usuario "fresco" de la BD antes de editarlo
+            const userToUpdate = await User.findById(user._id);
+            
+            // Modificar el email en la instancia fresca
+            userToUpdate.email = 'changed@test.com';
+            await userToUpdate.save(); 
 
+            // Verificar
             const updatedUser = await User.findById(user._id);
             expect(updatedUser.password).toBe(firstHash); // El hash debe ser idéntico
         });
